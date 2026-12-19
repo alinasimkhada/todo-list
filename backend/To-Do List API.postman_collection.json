@@ -117,7 +117,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n    \"title\": \"Test Task\",\r\n    \"description\": \"Testing the GET by ID endpoint\",\r\n    \"isCompleted\": false\r\n}",
+          "raw": "{\r\n  \"title\": \"Practice API Testing\",\r\n  \"description\": \"Test the To-Do List REST API\",\r\n  \"isCompleted\": false,\r\n  \"dueDate\": \"2026-12-25\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -134,6 +134,66 @@
           "path": [
             "api",
             "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"alina@example.com\",\r\n    \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User Signup",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Alina\",\r\n    \"email\": \"alina@example.com\",\r\n    \"password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/auth/signup",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "auth",
+            "signup"
           ]
         }
       },

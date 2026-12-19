@@ -1,104 +1,137 @@
-# To-Do List REST API
+# To-Do List Application
 
 ## Project Description
 
-The To-Do List REST API is a backend application that allows users to create, retrieve, update, and delete tasks. It is developed using Node.js, Express.js, MongoDB, and Mongoose.
+The To-Do List Application is a full-stack web application that allows users to register, log in, and manage their personal tasks. Users can create, view, edit, complete, and delete tasks.
 
 ## Technologies Used
 
+### Frontend
+- React
+- Vite
+- Axios
+- CSS
+
+### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- Postman
+- JWT Authentication
+- bcryptjs
+
+## Project Structure
+
+```text
+todo-list/
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   └── package.json
+├── .gitignore
+└── README.md
+```
 
 ## Installation and Setup
 
 ### 1. Clone the Repository
 
-Clone or download the project from GitHub and open the project folder in VS Code.
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd todo-list
+```
 
-### 2. Install Dependencies
-
-Run the following command in the terminal:
+### 2. Backend Setup
 
 ```bash
+cd backend
 npm install
 ```
 
-### 3. Configure Environment Variables
-
-Create a `.env` file in the root project folder and add:
+Create a `.env` file inside the backend folder:
 
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/todo_list_db
+JWT_SECRET=your_secure_secret_key
 ```
 
-The `MONGO_URI` connects the application to the local MongoDB database named `todo_list_db`.
+Replace the JWT secret with your own secure secret.
 
-**Note:** Do not upload your `.env` file to GitHub because it contains environment configuration.
-
-### 4. Start MongoDB
-
-Make sure MongoDB is installed and running on your computer.
-
-### 5. Start the Server
-
-Run the development server:
+Make sure MongoDB is running, then start the backend:
 
 ```bash
 npm run dev
 ```
 
-If the connection is successful, the terminal displays:
+The backend runs at `http://localhost:5000`.
 
-```text
-MongoDB connected successfully
-Server running on http://localhost:5000
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-The API is now available at:
+Open `http://localhost:5173` in your browser.
 
-`http://localhost:5000`
+## Main Features
+
+- User registration and login
+- Password hashing
+- JWT-based authentication
+- Protected dashboard
+- Create and view personal tasks
+- Edit task details
+- Mark tasks as completed or pending
+- Delete tasks
+- Task descriptions and due dates
+- Loading indicators and error messages
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/tasks` | Create a new task |
-| GET | `/api/tasks` | Retrieve all tasks |
-| GET | `/api/tasks/:id` | Retrieve a task by ID |
-| PUT | `/api/tasks/:id` | Update an existing task |
+| POST | `/api/auth/signup` | Register a user |
+| POST | `/api/auth/login` | Log in a user |
+| GET | `/api/tasks` | Retrieve user tasks |
+| POST | `/api/tasks` | Create a task |
+| GET | `/api/tasks/:id` | Retrieve a task |
+| PUT | `/api/tasks/:id` | Update task details |
+| PATCH | `/api/tasks/:id` | Update task status |
 | DELETE | `/api/tasks/:id` | Delete a task |
 
-## Task Filtering
-
-The API supports filtering tasks by completion status.
-
-- Completed tasks: `GET /api/tasks?completed=true`
-- Incomplete tasks: `GET /api/tasks?completed=false`
-
-## Task Data Structure
-
-Each task contains the following fields:
-
-- `_id`: Automatically generated unique task ID.
-- `title`: Required task title (maximum 100 characters).
-- `description`: Optional task description.
-- `isCompleted`: Boolean value that defaults to `false`.
-- `dueDate`: Optional task due date.
-- `createdAt`: Automatically generated creation date.
-- `updatedAt`: Automatically updated modification date.
+All task endpoints require authentication.
 
 ## Database
 
-MongoDB is used to store task information, while Mongoose manages the database connection and defines the task schema.
+MongoDB stores user and task information. Mongoose manages database connections and schemas.
 
-The database is named `todo_list_db`, and the `tasks` collection is created automatically when the first task is added.
+The database is named `todo_list_db`.
+
+## Security
+
+- Passwords are hashed using bcryptjs.
+- JWT tokens are used for authentication.
+- Protected routes restrict access to authenticated users.
+- Users can access only their own tasks.
+- Environment variables are kept in the `.env` file.
+
+**Important:** Never upload `.env` or expose your JWT secret on GitHub.
 
 ## Testing
 
-All API endpoints were tested using Postman. The tests included creating, retrieving, updating, and deleting tasks, as well as filtering tasks by completion status.
+The backend API was tested using Postman. Frontend functionality was tested through the web application.
 
-The exported Postman collection is included in the project folder for testing the API requests.
+## Author
+
+Alina Simkhada

@@ -1,15 +1,20 @@
-
 import express from 'express';
 import dotenv from 'dotenv';
+import cors from 'cors';
 import connectDB from './config/db.js';
 import taskRoutes from './routes/taskRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware to parse JSON requests
+// Middleware
+app.use(cors({
+    origin: 'http://localhost:5173'
+}));
+
 app.use(express.json());
 
 // Welcome route
@@ -19,17 +24,18 @@ app.get('/', (req, res) => {
     });
 });
 
-// Task API routes
+// API routes
+app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
-// Handle undefined routes
+// 404 handler
 app.use((req, res) => {
     res.status(404).json({
         message: 'Route not found'
     });
 });
 
-// Global error-handling middleware
+// Global error handler
 app.use((error, req, res, next) => {
     console.error(error);
 
@@ -51,12 +57,18 @@ app.use((error, req, res, next) => {
         });
     }
 
+    if (error.code === 11000) {
+        return res.status(409).json({
+            message: 'Email is already registered'
+        });
+    }
+
     res.status(500).json({
         message: 'Internal Server Error'
     });
 });
 
-// Connect database and start server
+// Start server
 const startServer = async () => {
     try {
         await connectDB();
